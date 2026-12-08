@@ -1,0 +1,40 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+  - package-ecosystem: nuget
+    directories:
+      - /src/JeffopolyDeal.BotAI
+      - /src/JeffopolyDeal.Game
+      - /src/JeffopolyDeal.Shared
+      - /tests/JeffopolyDeal.BotAI.Tests
+      - /tests/JeffopolyDeal.Game.Tests
+    schedule:
+      interval: weekly
+    groups:
+      nuget-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
